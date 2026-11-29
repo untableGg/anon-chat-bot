@@ -46,7 +46,6 @@ const BOT_TOKEN = loadBotToken();
 const MINI_APP_URL = loadMiniAppUrl();
 
 const bot = new Telegraf(BOT_TOKEN);
-const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
 
