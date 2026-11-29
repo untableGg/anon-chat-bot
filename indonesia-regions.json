@@ -1,0 +1,153 @@
+{
+  "Aceh": {
+    "Kota Banda Aceh": ["Baiturrahman", "Kuta Alam", "Meuraxa"],
+    "Kota Lhokseumawe": ["Banda Sakti", "Muara Dua", "Blang Mangat"],
+    "Kabupaten Aceh Besar": ["Darussalam", "Ingin Jaya", "Kuta Baro"]
+  },
+  "Sumatera Utara": {
+    "Kota Medan": ["Medan Baru", "Medan Petisah", "Medan Timur", "Medan Sunggal"],
+    "Kota Binjai": ["Binjai Kota", "Binjai Utara", "Binjai Timur"],
+    "Kabupaten Deli Serdang": ["Percut Sei Tuan", "Tanjung Morawa", "Lubuk Pakam"]
+  },
+  "Sumatera Barat": {
+    "Kota Padang": ["Padang Barat", "Padang Timur", "Padang Utara", "Kuranji"],
+    "Kota Bukittinggi": ["Guguk Panjang", "Mandiangin Koto Selayan"],
+    "Kabupaten Agam": ["Lubuk Basung", "Ampek Angkek", "Tanjung Raya"]
+  },
+  "Riau": {
+    "Kota Pekanbaru": ["Tampan", "Marpoyan Damai", "Sukajadi", "Sail"],
+    "Kota Dumai": ["Dumai Kota", "Dumai Timur", "Bukit Kapur"],
+    "Kabupaten Kampar": ["Bangkinang", "Siak Hulu", "Tambang"]
+  },
+  "Jambi": {
+    "Kota Jambi": ["Telanaipura", "Jambi Selatan", "Jambi Timur", "Kota Baru"],
+    "Kabupaten Muaro Jambi": ["Sekernan", "Jambi Luar Kota"]
+  },
+  "Sumatera Selatan": {
+    "Kota Palembang": ["Ilir Barat I", "Ilir Timur I", "Seberang Ulu I", "Sukarami"],
+    "Kota Lubuklinggau": ["Lubuklinggau Barat I", "Lubuklinggau Timur I"]
+  },
+  "Bengkulu": {
+    "Kota Bengkulu": ["Ratu Agung", "Singaran Pati", "Gading Cempaka", "Selebar"]
+  },
+  "Lampung": {
+    "Kota Bandar Lampung": ["Sukarame", "Kedaton", "Tanjung Karang Pusat", "Rajabasa"],
+    "Kota Metro": ["Metro Pusat", "Metro Timur", "Metro Barat"]
+  },
+  "Bangka Belitung": {
+    "Kota Pangkalpinang": ["Bukit Intan", "Girimaya", "Rangkui"],
+    "Kabupaten Bangka": ["Sungailiat", "Pemali", "Belinyu"]
+  },
+  "Kepulauan Riau": {
+    "Kota Batam": ["Batam Kota", "Nagoya", "Lubuk Baja", "Sekupang"],
+    "Kota Tanjungpinang": ["Tanjungpinang Kota", "Bukit Bestari"]
+  },
+  "DKI Jakarta": {
+    "Jakarta Pusat": ["Menteng", "Tanah Abang", "Gambir", "Kemayoran"],
+    "Jakarta Selatan": ["Kebayoran Baru", "Kebayoran Lama", "Cilandak", "Tebet"],
+    "Jakarta Barat": ["Kebon Jeruk", "Palmerah", "Grogol", "Cengkareng"],
+    "Jakarta Timur": ["Cakung", "Matraman", "Jatinegara", "Duren Sawit"],
+    "Jakarta Utara": ["Kelapa Gading", "Tanjung Priok", "Koja", "Penjaringan"]
+  },
+  "Jawa Barat": {
+    "Kota Bandung": ["Coblong", "Bandung Wetan", "Sumur Bandung", "Cicendo"],
+    "Kota Bekasi": ["Bekasi Barat", "Bekasi Timur", "Bekasi Selatan", "Bekasi Utara"],
+    "Kota Depok": ["Beji", "Pancoran Mas", "Sukmajaya", "Cinere"]
+  },
+  "Jawa Tengah": {
+    "Kota Semarang": ["Semarang Tengah", "Semarang Selatan", "Tembalang"],
+    "Kota Surakarta": ["Banjarsari", "Laweyan", "Jebres"],
+    "Kabupaten Banyumas": ["Purwokerto Timur", "Purwokerto Barat"]
+  },
+  "DI Yogyakarta": {
+    "Kota Yogyakarta": ["Gondokusuman", "Jetis", "Umbulharjo", "Kotagede"],
+    "Kabupaten Sleman": ["Depok", "Mlati", "Ngaglik", "Gamping"],
+    "Kabupaten Bantul": ["Bantul", "Sewon", "Kasihan"]
+  },
+  "Jawa Timur": {
+    "Kota Surabaya": ["Tegalsari", "Gubeng", "Wonokromo", "Rungkut"],
+    "Kota Malang": ["Klojen", "Lowokwaru", "Blimbing", "Sukun"],
+    "Kabupaten Sidoarjo": ["Sidoarjo", "Waru", "Taman"]
+  },
+  "Banten": {
+    "Kota Tangerang": ["Tangerang", "Ciledug", "Karawaci", "Cipondoh"],
+    "Kota Tangerang Selatan": ["Serpong", "Pamulang", "Ciputat", "Pondok Aren"]
+  },
+  "Bali": {
+    "Kota Denpasar": ["Denpasar Barat", "Denpasar Selatan", "Denpasar Timur"],
+    "Kabupaten Badung": ["Kuta", "Kuta Utara", "Mengwi"],
+    "Kabupaten Gianyar": ["Gianyar", "Ubud", "Sukawati"]
+  },
+  "Nusa Tenggara Barat": {
+    "Kota Mataram": ["Mataram", "Cakranegara", "Ampenan"],
+    "Kabupaten Lombok Barat": ["Gerung", "Narmada"]
+  },
+  "Nusa Tenggara Timur": {
+    "Kota Kupang": ["Oebobo", "Kelapa Lima", "Maulafa"],
+    "Kabupaten Manggarai Barat": ["Komodo", "Lembor"]
+  },
+  "Kalimantan Barat": {
+    "Kota Pontianak": ["Pontianak Kota", "Pontianak Selatan", "Pontianak Barat"],
+    "Kota Singkawang": ["Singkawang Barat", "Singkawang Tengah"]
+  },
+  "Kalimantan Tengah": {
+    "Kota Palangka Raya": ["Jekan Raya", "Pahandut", "Sabangau"]
+  },
+  "Kalimantan Selatan": {
+    "Kota Banjarmasin": ["Banjarmasin Tengah", "Banjarmasin Utara", "Banjarmasin Selatan"],
+    "Kota Banjarbaru": ["Banjarbaru Selatan", "Banjarbaru Utara"]
+  },
+  "Kalimantan Timur": {
+    "Kota Samarinda": ["Samarinda Ulu", "Samarinda Ilir", "Sungai Kunjang"],
+    "Kota Balikpapan": ["Balikpapan Kota", "Balikpapan Selatan"]
+  },
+  "Kalimantan Utara": {
+    "Kota Tarakan": ["Tarakan Tengah", "Tarakan Timur", "Tarakan Barat"],
+    "Kabupaten Bulungan": ["Tanjung Selor", "Tanjung Palas"]
+  },
+  "Sulawesi Utara": {
+    "Kota Manado": ["Wenang", "Sario", "Wanea", "Malalayang"],
+    "Kota Bitung": ["Maesa", "Madidir", "Matuari"]
+  },
+  "Sulawesi Tengah": {
+    "Kota Palu": ["Palu Timur", "Palu Selatan", "Palu Barat"]
+  },
+  "Sulawesi Selatan": {
+    "Kota Makassar": ["Panakkukang", "Rappocini", "Tamalanrea", "Mamajang"],
+    "Kota Parepare": ["Bacukiki", "Ujung", "Soreang"]
+  },
+  "Sulawesi Tenggara": {
+    "Kota Kendari": ["Mandonga", "Kadia", "Poasia", "Baruga"]
+  },
+  "Gorontalo": {
+    "Kota Gorontalo": ["Kota Selatan", "Kota Tengah", "Kota Utara"]
+  },
+  "Sulawesi Barat": {
+    "Kabupaten Mamuju": ["Mamuju", "Simboro", "Kalukku"]
+  },
+  "Maluku": {
+    "Kota Ambon": ["Sirimau", "Baguala", "Teluk Ambon"]
+  },
+  "Maluku Utara": {
+    "Kota Ternate": ["Ternate Selatan", "Ternate Tengah", "Ternate Utara"]
+  },
+  "Papua": {
+    "Kota Jayapura": ["Jayapura Selatan", "Jayapura Utara", "Abepura"]
+  },
+  "Papua Barat": {
+    "Kabupaten Manokwari": ["Manokwari Barat", "Manokwari Timur"]
+  },
+  "Papua Selatan": {
+    "Kabupaten Merauke": ["Merauke", "Semangga", "Tanah Miring"]
+  },
+  "Papua Tengah": {
+    "Kabupaten Nabire": ["Nabire", "Nabire Barat"],
+    "Kabupaten Mimika": ["Mimika Baru", "Kuala Kencana"]
+  },
+  "Papua Pegunungan": {
+    "Kabupaten Jayawijaya": ["Wamena", "Asologaima", "Kurulu"]
+  },
+  "Papua Barat Daya": {
+    "Kota Sorong": ["Sorong Barat", "Sorong Timur", "Sorong Kota"]
+  }
+}
