@@ -22,13 +22,17 @@ function loadBotToken() {
 }
 
 function loadMiniAppUrl() {
+  // Prioritas dari Render env biar gak perlu edit config.html terus
+  if (process.env.RENDER_EXTERNAL_URL) {
+    return process.env.RENDER_EXTERNAL_URL.replace(/\/+$/, '');
+  }
   const configHtmlPath = path.join(__dirname, 'config.html');
   if (fs.existsSync(configHtmlPath)) {
     const html = fs.readFileSync(configHtmlPath, 'utf8');
     const metaMatch = html.match(/<meta[^>]*name=["']mini-app-url["'][^>]*content=["']([^"']+)["'][^>]*>/i);
     if (metaMatch && metaMatch[1].trim()) return metaMatch[1].trim().replace(/\/+$/, '');
   }
-  return 'https://domain-anda.trycloudflare.com';
+  return 'https://anon-chat-bot-1-qjpy.onrender.com';
 }
 
 const BOT_TOKEN = loadBotToken();
@@ -36,10 +40,22 @@ const MINI_APP_URL = loadMiniAppUrl();
 const bot = new Telegraf(BOT_TOKEN);
 const app = express();
 const server = http.createServer(app);
-const io = new Server(server);
+const io = new Server(server, { cors: { origin: "*" } });
 
 app.use(express.static(path.join(__dirname, 'public')));
-app.get('/', (req, res) => res.send('Bot is running!'));
+
+// FIX: Serve config.html biar mini-app-url kebaca
+app.get('/', (req, res) => {
+  const configPath = path.join(__dirname, 'config.html');
+  if (fs.existsSync(configPath)) {
+    res.sendFile(configPath);
+  } else {
+    res.send('Bot is running! Config.html not found');
+  }
+});
+app.get('/config.html', (req, res) => {
+  res.sendFile(path.join(__dirname, 'config.html'));
+});
 
 let users = new Map();
 let waitingQueue = [];
@@ -79,10 +95,30 @@ bot.hears('⚙️ Ubah Profil',(ctx)=>{const userId=ctx.from.id;if(users.get(use
 bot.hears('🔍 Cari Pasangan',(ctx)=>{if(users.get(ctx.from.id)?.partnerId){return ctx.reply('Anda sedang dalam obrolan.',mainMenu);}findMatch(ctx,ctx.from.id);});
 bot.hears('⏭️ Cari Pasangan Baru',(ctx)=>{stopCurrentChat(ctx.from.id);findMatch(ctx,ctx.from.id);});
 bot.hears('❌ Hentikan Obrolan',(ctx)=>{const had=stopCurrentChat(ctx.from.id);ctx.reply(had?'🛑 Obrolan dihentikan.':'Anda tidak dalam obrolan.',mainMenu);});
-bot.hears('📞 Telepon Suara (Mini App)',(ctx)=>{const user=users.get(ctx.from.id);if(!user?.partnerId){return ctx.reply('Harus terhubung dulu.',mainMenu);}const url=`${MINI_APP_URL}/voicecall.html?room=${user.roomId}&user=${ctx.from.id}`;const btn=Markup.inlineKeyboard([[Markup.button.webApp('📞 Mulai Telepon',url)]]);ctx.reply('Klik tombol:',btn);bot.telegram.sendMessage(user.partnerId,'📞 Pasangan mengajak Telepon Suara!',{parse_mode:'Markdown',...btn});});
+bot.hears('📞 Telepon Suara (Mini App)',(ctx)=>{
+  const user=users.get(ctx.from.id);
+  if(!user?.partnerId){return ctx.reply('Harus terhubung dulu.',mainMenu);}
+  const url=`${MINI_APP_URL}/voicecall.html?room=${user.roomId}&user=${ctx.from.id}`;
+  console.log("VOICE URL:", url);
+  const btn=Markup.inlineKeyboard([[Markup.button.webApp('📞 Mulai Telepon',url)]]);
+  ctx.reply('Klik tombol untuk telepon:',btn);
+  bot.telegram.sendMessage(user.partnerId,'📞 Pasangan mengajak Telepon Suara!',btn);
+});
 
 bot.on('message', async (ctx)=>{
   const userId=ctx.from.id;const user=users.get(userId);const text=(ctx.message.text||'').trim();if(!user)return ctx.reply('Ketik /start');
+  if(text === BACK_BUTTON) {
+    if(user.step === 'GENDER') return promptAge(ctx,user);
+    if(user.step === 'COUNTRY') return promptGender(ctx,user);
+    if(user.step === 'ID_PROVINCE' || user.step === 'CITY') return promptCountry(ctx,user);
+    if(user.step === 'ID_CITY') return promptProvince(ctx,user);
+    if(user.step === 'ID_DISTRICT') return promptIdCity(ctx,user);
+    if(user.step === 'INTEREST') {
+        if(user.country === 'Indonesia' && user.district) return promptIdDistrict(ctx,user);
+        return promptCountry(ctx,user);
+    }
+    if(user.step === 'LANGUAGE') return promptInterest(ctx,user);
+  }
   if(user.step==='AGE'){const age=parseInt(text,10);if(isNaN(age)||age<18||age>60){return ctx.reply('⚠️ Usia 18-60');}user.age=age;return promptGender(ctx,user);}
   if(user.step==='GENDER'){if(text!=='Laki-laki'&&text!=='Perempuan'){return ctx.reply('Pilih tombol');}user.gender=text;return promptCountry(ctx,user);}
   if(user.step==='COUNTRY'){const sel=parseCountryInput(text);if(!sel){return ctx.reply('Pilih negara di tombol');}user.country=sel;if(sel==='Indonesia'){return promptProvince(ctx,user);}return promptOtherCity(ctx,user);}
@@ -90,16 +126,28 @@ bot.on('message', async (ctx)=>{
   if(user.step==='ID_CITY'){user.city=text;return promptIdDistrict(ctx,user);}
   if(user.step==='ID_DISTRICT'){user.district=text;return promptInterest(ctx,user);}
   if(user.step==='CITY'){user.city=text;user.province=null;user.district=null;return promptInterest(ctx,user);}
-  if(user.step==='INTEREST'){user.interest=text;return promptLanguage(ctx,user);}
-  if(user.step==='LANGUAGE'){user.language=text;user.step='READY';saveUsers(users);return ctx.reply(`🎉 **Profil Tersimpan!**\n${formatProfileSummary(user)}`,{parse_mode:'Markdown',...mainMenu});}
-  if(user.step==='READY'&&user.partnerId){try{await ctx.copyMessage(user.partnerId);}catch(e){ctx.reply('Gagal kirim');}}else{ctx.reply('Tekan 🔍 Cari Pasangan',mainMenu);}
+  if(user.step==='INTEREST'){if(!INTEREST_CATEGORIES.includes(text)) return ctx.reply('Pilih kategori di tombol'); user.interest=text;return promptLanguage(ctx,user);}
+  if(user.step==='LANGUAGE'){if(!LANGUAGES.includes(text)) return ctx.reply('Pilih bahasa di tombol'); user.language=text;user.step='READY';await saveUsers(users);return ctx.reply(`🎉 **Profil Tersimpan!**\n${formatProfileSummary(user)}`,{parse_mode:'Markdown',...mainMenu});}
+  if(user.step==='READY'&&user.partnerId){try{await ctx.copyMessage(user.partnerId);}catch(e){ctx.reply('Gagal kirim media, coba text dulu');}}else{ctx.reply('Tekan 🔍 Cari Pasangan',mainMenu);}
 });
 
-io.on('connection',(socket)=>{socket.on('join-room',(roomId)=>{socket.join(roomId);socket.to(roomId).emit('user-connected');socket.on('offer',(d)=>socket.to(roomId).emit('offer',d));socket.on('answer',(d)=>socket.to(roomId).emit('answer',d));socket.on('ice-candidate',(d)=>socket.to(roomId).emit('ice-candidate',d));socket.on('disconnect',()=>{socket.to(roomId).emit('user-disconnected');});});});
+io.on('connection',(socket)=>{
+  socket.on('join-room',(roomId)=>{
+    socket.join(roomId);
+    socket.to(roomId).emit('user-connected');
+    socket.on('offer',(d)=>socket.to(roomId).emit('offer',d));
+    socket.on('answer',(d)=>socket.to(roomId).emit('answer',d));
+    socket.on('ice-candidate',(d)=>socket.to(roomId).emit('ice-candidate',d));
+    socket.on('disconnect',()=>{
+      socket.to(roomId).emit('user-disconnected');
+    });
+  });
+});
 
 const PORT = process.env.PORT || 3000;
 server.listen(PORT, async () => {
   users = await loadUsers();
+  console.log(`[CONFIG] MINI_APP_URL = ${MINI_APP_URL}`);
   console.log(`Server jalan di port ${PORT} dengan ${ID_PROVINCES.length} provinsi`);
   bot.launch();
   console.log('Bot aktif!');
